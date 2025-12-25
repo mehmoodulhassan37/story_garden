@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hareem’s Story Garden</title>
+  <meta name="description" content="A cozy, kid-friendly website with moral stories for Hareem to choose and read." />
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --card:#ffffff;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --accent:#7c3aed;
+      --accent2:#ec4899;
+      --ring: rgba(124,58,237,.25);
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 20% -10%, rgba(236,72,153,.18), transparent 60%),
+        radial-gradient(900px 500px at 90% 0%, rgba(124,58,237,.18), transparent 55%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{ color: inherit; }
+
+    header{
+      position: sticky;
+      top:0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(255,247,251,.75);
+      border-bottom: 1px solid rgba(0,0,0,.05);
+    }
+    .wrap{ max-width: var(--max); margin:0 auto; padding: 18px 18px; }
+
+    .topbar{
+      display:flex;
+      gap: 14px;
+      align-items:center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 260px;
+    }
+    .logo{
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 20px rgba(124,58,237,.25);
+      display:grid;
+      place-items:center;
+      color:white;
+      font-weight:800;
+      letter-spacing:.5px;
+      user-select:none;
+    }
+    .brand h1{
+      margin:0;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+    .brand p{
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .input{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background: var(--card);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.05);
+    }
+    .input input{
+      border:0;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      width: 220px;
+    }
+
+    .pill{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.05);
+      font-size: 14px;
+    }
+    .pill select{
+      border:0;
+      outline:none;
+      background: transparent;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn{
+      cursor:pointer;
+      border:0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white;
+      box-shadow: 0 10px 20px rgba(236,72,153,.18);
+      transition: transform .08s ease;
+    }
+    .btn:active{ transform: translateY(1px); }
+
+    main{ padding: 16px 0 50px; }
+
+    .hero{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      .controls{ justify-content: flex-start; }
+      .input input{ width: 160px; }
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(0,0,0,.07);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .welcome h2{
+      margin:0 0 6px;
+      font-size: 22px;
+    }
+    .welcome p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat{
+      border-radius: 14px;
+      padding: 12px;
+      background:
+        radial-gradient(500px 180px at 10% 0%, rgba(124,58,237,.12), transparent 60%),
+        radial-gradient(500px 180px at 90% 0%, rgba(236,72,153,.12), transparent 60%),
+        #ffffff;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .stat b{ display:block; font-size: 18px; }
+    .stat span{ color: var(--muted); font-size: 12px; }
+
+    .reader{
+      display:grid;
+      gap: 12px;
+    }
+
+    .readerTop{
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items:flex-start;
+      flex-wrap: wrap;
+    }
+
+    .storyTitle{
+      margin:0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .meta{
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .toolbar{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content: flex-end;
+    }
+
+    .iconBtn{
+      border: 1px solid rgba(0,0,0,.08);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor:pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,.05);
+      font-weight: 700;
+    }
+    .iconBtn:focus{ outline: 3px solid var(--ring); outline-offset: 2px; }
+
+    .storyBody{
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.06);
+      padding: 14px;
+      background: #fff;
+      line-height: 1.65;
+      font-size: 16px;
+      min-height: 220px;
+      max-height: 52vh;
+      overflow:auto;
+    }
+
+    .storyBody p{ margin: 0 0 10px; }
+    .storyBody ul{ margin: 8px 0 0 18px; }
+
+    .moral{
+      margin-top: 12px;
+      border-left: 5px solid var(--accent2);
+      background: rgba(236,72,153,.07);
+      padding: 12px 12px;
+      border-radius: 14px;
+    }
+    .moral b{ display:block; margin-bottom: 4px; }
+
+    .grid{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 1000px){
+      .grid{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 650px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .storyCard{
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.07);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 22px rgba(0,0,0,.06);
+      padding: 14px;
+      cursor:pointer;
+      transition: transform .08s ease, box-shadow .12s ease;
+      display:grid;
+      gap: 8px;
+    }
+    .storyCard:hover{ transform: translateY(-1px); box-shadow: 0 14px 26px rgba(0,0,0,.08); }
+    .storyCard:focus{ outline: 3px solid var(--ring); outline-offset: 2px; }
+
+    .tagrow{ display:flex; flex-wrap: wrap; gap: 6px; }
+    .tag{
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(124,58,237,.06);
+    }
+
+    .small{ font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    footer{
+      max-width: var(--max);
+      margin: 18px auto 0;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* Print-friendly */
+    @media print{
+      header, .grid{ display:none; }
+      body{ background: #fff; }
+      .card{ box-shadow: none; }
+      .storyBody{ max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand" aria-label="Site title">
+          <div class="logo" aria-hidden="true">H</div>
+          <div>
+            <h1>Hareem’s Story Garden</h1>
+            <p>Pick a story • Read • Learn a moral</p>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Controls">
+          <div class="input" role="search">
+            <span aria-hidden="true">🔎</span>
+            <input id="search" type="search" placeholder="Search stories (e.g., honesty)" aria-label="Search stories" />
+          </div>
+
+          <div class="pill" aria-label="Filter by category">
+            <span aria-hidden="true">🏷️</span>
+            <select id="category" aria-label="Category">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+
+          <button class="btn" id="randomBtn" type="button">✨ Surprise Me</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Welcome and reader">
+      <div class="card welcome">
+        <h2>Welcome, Hareem! 🌸</h2>
+        <p>
+          This is your special reading place with short moral stories. Choose a story from the list below, then read it in the
+          big reader. You can also change the font size or press “Read Aloud” to listen.
+        </p>
+
+        <div class="stats" aria-label="Story stats">
+          <div class="stat">
+            <b id="countStories">0</b>
+            <span>Stories available</span>
+          </div>
+          <div class="stat">
+            <b id="countCategories">0</b>
+            <span>Categories</span>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="small">
+          Tip: Use the search box for words like <b>kindness</b>, <b>sharing</b>, <b>honesty</b>, or <b>courage</b>.
+        </div>
+      </div>
+
+      <div class="card reader" aria-label="Story reader">
+        <div class="readerTop">
+          <div>
+            <h3 class="storyTitle" id="readerTitle">Choose a story to start 📖</h3>
+            <div class="meta" id="readerMeta">—</div>
+          </div>
+
+          <div class="toolbar" aria-label="Reader tools">
+            <button class="iconBtn" id="smaller" type="button" title="Smaller text">A−</button>
+            <button class="iconBtn" id="bigger" type="button" title="Bigger text">A+</button>
+            <button class="iconBtn" id="speak" type="button" title="Read aloud">🔊 Read Aloud</button>
+            <button class="iconBtn" id="stop" type="button" title="Stop reading">⏹ Stop</button>
+            <button class="iconBtn" id="print" type="button" title="Print this story">🖨 Print</button>
+          </div>
+        </div>
+
+        <div class="storyBody" id="readerBody" tabindex="0" aria-label="Story text">
+          <p>Select a story card below. Happy reading!</p>
+        </div>
+
+        <div class="moral" id="readerMoral" hidden>
+          <b>🌟 Moral</b>
+          <div id="moralText"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="storyGrid" aria-label="Story list"></section>
+
+    <footer>
+      Made with 💜 for Hareem • Works offline • Parent tip: You can add more stories in the <b>stories</b> list in the code.
+    </footer>
+  </main>
+
+  <script>
+    // -------------------------------
+    // Hareem's Story Garden (no frameworks)
+    // - Kid-friendly UI
+    // - Search + category filter
+    // - Reader with font size controls
+    // - Read aloud (Text-to-Speech) with stop button
+    // - Print story
+    // -------------------------------
+
+    const stories = [
+      {
+        id: "honest-coin",
+        title: "The Honest Coin",
+        category: "Honesty",
+        minutes: 3,
+        summary: "A child finds a coin and chooses honesty over keeping it.",
+        tags: ["truth", "responsibility"],
+        body: [
+          "Hareem was walking home from school when she saw something shiny on the road.",
+          "It was a small silver coin. She picked it up and looked around. No one was nearby.",
+          "For a moment, she thought, ‘I can buy candy!’ But then she remembered her teacher’s words: ‘Honesty makes your heart light.’",
+          "Hareem walked to the shop and asked, ‘Did someone lose a coin?’",
+          "The shopkeeper smiled. ‘Yes! A little boy was crying because he dropped it.’",
+          "Soon the boy came back. He looked worried. Hareem held out the coin and said, ‘Is this yours?’",
+          "The boy’s eyes lit up. ‘Yes! Thank you!’",
+          "Hareem felt warm and proud. She didn’t buy candy, but she gained something better—trust."
+        ],
+        moral: "Honesty brings trust and happiness."
+      },
+      {
+        id: "lion-mouse",
+        title: "The Lion and the Little Mouse",
+        category: "Kindness",
+        minutes: 4,
+        summary: "A small friend helps a big friend—kindness returns.",
+        tags: ["helping", "friendship"],
+        body: [
+          "One day, a big lion was sleeping under a tree. A little mouse ran across the lion’s paw.",
+          "The lion woke up with a roar! He caught the mouse and said, ‘Why shouldn’t I eat you?’",
+          "The mouse trembled and whispered, ‘Please let me go. One day, I might help you!’",
+          "The lion laughed. ‘You? Help me?’ But he felt generous and let the mouse go.",
+          "A few days later, hunters trapped the lion in a net. The lion struggled, but the ropes were strong.",
+          "The little mouse heard the lion’s cries. She hurried to the net and began chewing the ropes.",
+          "Nibble, nibble… the ropes snapped! The lion was free.",
+          "The lion bowed his head. ‘Thank you, little friend. Your kindness saved me.’"
+        ],
+        moral: "No act of kindness is ever wasted."
+      },
+      {
+        id: "two-seeds",
+        title: "The Two Seeds",
+        category: "Courage",
+        minutes: 3,
+        summary: "One seed dares to grow and becomes a beautiful plant.",
+        tags: ["bravery", "growth"],
+        body: [
+          "Two seeds lay side by side in the soil. The first seed said, ‘I want to grow!’",
+          "The second seed said, ‘I’m scared. What if I fail? What if it’s too hard?’",
+          "The first seed pushed upward. It felt the darkness, but it kept going.",
+          "Soon a tiny sprout reached the sunlight. It grew leaves and danced in the wind.",
+          "The second seed stayed hidden. Seasons passed.",
+          "One day, a hen scratched the ground and found the second seed.",
+          "The seed never became a plant because it never tried.",
+          "The first seed became a strong flower, bright and brave."
+        ],
+        moral: "Courage means trying even when you feel scared."
+      },
+      {
+        id: "sharing-sandwich",
+        title: "The Sharing Sandwich",
+        category: "Sharing",
+        minutes: 3,
+        summary: "Sharing a lunch turns a sad day into a happy one.",
+        tags: ["caring", "friends"],
+        body: [
+          "At school, Hareem opened her lunchbox and found a tasty sandwich.",
+          "She saw her classmate Ayaan sitting quietly without lunch.",
+          "Hareem asked, ‘Are you okay?’ Ayaan said softly, ‘I forgot my lunch at home.’",
+          "Hareem thought for a second, then cut her sandwich in half.",
+          "‘Let’s share!’ she smiled.",
+          "Ayaan’s face brightened. ‘Thank you!’",
+          "Later, during art class, Ayaan shared his new crayons with Hareem.",
+          "They both laughed and learned that sharing makes friendships stronger."
+        ],
+        moral: "Sharing turns little things into big happiness."
+      },
+      {
+        id: "slow-turtle",
+        title: "The Turtle Who Kept Going",
+        category: "Perseverance",
+        minutes: 4,
+        summary: "Slow and steady effort wins over giving up.",
+        tags: ["patience", "effort"],
+        body: [
+          "A turtle wanted to reach the pond before sunset. The path was long.",
+          "A rabbit laughed. ‘You’re so slow! You’ll never make it.’",
+          "The turtle said, ‘Maybe I’m slow, but I can keep going.’",
+          "Step by step, the turtle walked. When she felt tired, she rested. Then she continued.",
+          "The rabbit ran fast, but soon got bored and took a nap.",
+          "The turtle passed by quietly, still moving.",
+          "When the rabbit finally woke up, the turtle was already near the pond.",
+          "The turtle smiled. ‘I didn’t rush. I just didn’t stop.’"
+        ],
+        moral: "Keep going—small steps every day can lead to success."
+      },
+      {
+        id: "magic-words",
+        title: "The Magic Words",
+        category: "Manners",
+        minutes: 3,
+        summary: "Please, sorry, and thank you make everyone feel respected.",
+        tags: ["respect", "kind speech"],
+        body: [
+          "Hareem wanted a book from the shelf. It was high up.",
+          "She called, ‘Give me that book!’ and her brother frowned.",
+          "Her mom gently said, ‘Try the magic words.’",
+          "Hareem took a deep breath and said, ‘Please help me reach that book.’",
+          "Her brother smiled and handed it to her.",
+          "Later, Hareem bumped into her friend by accident.",
+          "She said, ‘I’m sorry!’ and her friend said, ‘It’s okay!’",
+          "At night, Hareem hugged her mom and said, ‘Thank you for helping me.’",
+          "The house felt warmer, like the words were little sunshine."
+        ],
+        moral: "Kind words make kind hearts."
+      },
+      {
+        id: "sparkly-rumor",
+        title: "The Sparkly Rumor",
+        category: "Truth",
+        minutes: 4,
+        summary: "A rumor spreads fast—so choose words carefully.",
+        tags: ["think", "respect"],
+        body: [
+          "At school, someone whispered, ‘I heard Sana is moving away!’",
+          "The rumor felt sparkly and exciting, and kids repeated it.",
+          "Hareem wanted to tell her friends too, but she paused.",
+          "She remembered a rule: ‘Is it true? Is it kind? Is it necessary?’",
+          "Hareem walked to Sana and asked politely, ‘Are you moving away?’",
+          "Sana looked surprised. ‘No, I’m not. My aunt is visiting, that’s all.’",
+          "Hareem told her friends, ‘It’s not true. Let’s not spread it.’",
+          "Everyone felt calmer, and Sana felt respected."
+        ],
+        moral: "Check facts before you speak—words can hurt when they’re not true."
+      },
+      {
+        id: "helpful-hands",
+        title: "Helpful Hands",
+        category: "Helping",
+        minutes: 3,
+        summary: "Helping at home makes the family stronger.",
+        tags: ["teamwork", "care"],
+        body: [
+          "One rainy day, Hareem saw her mom carrying many grocery bags.",
+          "Hareem could have kept playing, but she chose to help.",
+          "She ran to the door and said, ‘I can carry the light bags!’",
+          "Her brother brought a towel to dry the floor.",
+          "Together, they made a little teamwork chain—bag by bag, item by item.",
+          "Mom smiled and said, ‘When we help each other, our home feels happy.’",
+          "Hareem felt proud because she made someone’s day easier."
+        ],
+        moral: "Helping others is a superpower."
+      },
+      {
+        id: "starlight-patience",
+        title: "Waiting for the Starlight",
+        category: "Patience",
+        minutes: 4,
+        summary: "Good things can take time—patience brings peace.",
+        tags: ["calm", "self-control"],
+        body: [
+          "Hareem planted a tiny sunflower seed in a pot.",
+          "Every morning she asked, ‘Is it a flower yet?’",
+          "Her dad said, ‘Let’s water it and wait.’",
+          "Day after day, Hareem watered the soil gently.",
+          "Some days she felt impatient, but she took deep breaths.",
+          "One morning, she saw a small green sprout!",
+          "Weeks later, it became a tall sunflower that looked like sunshine.",
+          "At night, Hareem looked at the stars and smiled. ‘Waiting was worth it.’"
+        ],
+        moral: "Patience helps you enjoy the journey and the result."
+      },
+      {
+        id: "brave-apology",
+        title: "The Brave Apology",
+        category: "Responsibility",
+        minutes: 3,
+        summary: "Saying sorry and fixing mistakes takes courage.",
+        tags: ["accountability", "courage"],
+        body: [
+          "Hareem was running inside the house and accidentally knocked over a vase.",
+          "Crash! It broke into pieces.",
+          "Hareem felt scared. She wanted to hide.",
+          "But she remembered: ‘Brave people tell the truth and try to fix things.’",
+          "She went to her mom and said, ‘I’m sorry. I broke the vase. I was running.’",
+          "Mom took a deep breath and said, ‘Thank you for being honest. Let’s clean it safely.’",
+          "Hareem helped pick up the pieces carefully and promised to walk inside.",
+          "Her heart felt lighter because she chose courage."
+        ],
+        moral: "Owning your mistake is brave—and it builds trust."
+      }
+    ];
+
+    const $ = (sel) => document.querySelector(sel);
+    const grid = $("#storyGrid");
+    const search = $("#search");
+    const category = $("#category");
+
+    const readerTitle = $("#readerTitle");
+    const readerMeta = $("#readerMeta");
+    const readerBody = $("#readerBody");
+    const readerMoral = $("#readerMoral");
+    const moralText = $("#moralText");
+
+    const countStories = $("#countStories");
+    const countCategories = $("#countCategories");
+
+    // Reader font sizing
+    let fontSize = 16;
+    const setFont = () => {
+      readerBody.style.fontSize = fontSize + "px";
+    };
+    setFont();
+
+    // Speech (Text-to-Speech)
+    let utterance = null;
+    const canSpeak = () => "speechSynthesis" in window;
+
+    function stopSpeak(){
+      try{
+        window.speechSynthesis.cancel();
+      }catch(e){}
+      utterance = null;
+    }
+
+    function speakText(text){
+      if(!canSpeak()){
+        alert("Read aloud is not available on this device/browser.");
+        return;
+      }
+      stopSpeak();
+      utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95; // slightly slower for kids
+      utterance.pitch = 1.05;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Build category options
+    const categories = Array.from(new Set(stories.map(s => s.category))).sort();
+    for(const c of categories){
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      category.appendChild(opt);
+    }
+
+    countStories.textContent = String(stories.length);
+    countCategories.textContent = String(categories.length);
+
+    // Render stories
+    function matchesFilters(story){
+      const q = search.value.trim().toLowerCase();
+      const cat = category.value;
+
+      const inCat = (cat === "all") ? true : story.category === cat;
+      if(!inCat) return false;
+
+      if(!q) return true;
+      const hay = [
+        story.title,
+        story.category,
+        story.summary,
+        ...(story.tags || []),
+        ...(story.body || [])
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    }
+
+    function storyCard(story){
+      const btn = document.createElement("button");
+      btn.className = "storyCard";
+      btn.type = "button";
+      btn.setAttribute("data-id", story.id);
+      btn.setAttribute("aria-label", `Read story: ${story.title}`);
+
+      const h = document.createElement("div");
+      h.style.display = "grid";
+      h.style.gap = "4px";
+
+      const title = document.createElement("div");
+      title.style.fontWeight = "800";
+      title.style.fontSize = "16px";
+      title.textContent = story.title;
+
+      const meta = document.createElement("div");
+      meta.className = "small";
+      meta.textContent = `${story.category} • ${story.minutes} min`;
+
+      h.appendChild(title);
+      h.appendChild(meta);
+
+      const summary = document.createElement("div");
+      summary.className = "small";
+      summary.textContent = story.summary;
+
+      const tags = document.createElement("div");
+      tags.className = "tagrow";
+      for(const t of (story.tags || [])){
+        const span = document.createElement("span");
+        span.className = "tag";
+        span.textContent = t;
+        tags.appendChild(span);
+      }
+
+      btn.appendChild(h);
+      btn.appendChild(summary);
+      btn.appendChild(tags);
+
+      btn.addEventListener("click", () => openStory(story.id));
+      return btn;
+    }
+
+    function render(){
+      grid.innerHTML = "";
+      const filtered = stories.filter(matchesFilters);
+
+      if(filtered.length === 0){
+        const empty = document.createElement("div");
+        empty.className = "card";
+        empty.style.gridColumn = "1 / -1";
+        empty.innerHTML = "<b>No stories found.</b><div class='small' style='margin-top:6px'>Try a different word, or set category to ‘All categories’.</div>";
+        grid.appendChild(empty);
+        return;
+      }
+
+      for(const s of filtered){
+        grid.appendChild(storyCard(s));
+      }
+    }
+
+    // Open a story in the reader
+    let currentStoryId = null;
+
+    function openStory(id){
+      const s = stories.find(x => x.id === id);
+      if(!s) return;
+
+      stopSpeak();
+      currentStoryId = id;
+
+      readerTitle.textContent = s.title;
+      readerMeta.textContent = `${s.category} • ${s.minutes} min read`;
+
+      // Build HTML body
+      readerBody.innerHTML = "";
+      for(const para of s.body){
+        const p = document.createElement("p");
+        p.textContent = para;
+        readerBody.appendChild(p);
+      }
+
+      moralText.textContent = s.moral;
+      readerMoral.hidden = false;
+
+      // Move focus to reader for accessibility
+      readerBody.focus({ preventScroll: false });
+      readerBody.scrollTop = 0;
+
+      // Save last story for next visit
+      try{ localStorage.setItem("hareem_last_story", id); }catch(e){}
+    }
+
+    // Controls
+    $("#bigger").addEventListener("click", () => {
+      fontSize = Math.min(22, fontSize + 1);
+      setFont();
+    });
+
+    $("#smaller").addEventListener("click", () => {
+      fontSize = Math.max(13, fontSize - 1);
+      setFont();
+    });
+
+    $("#speak").addEventListener("click", () => {
+      if(!currentStoryId){
+        alert("Choose a story first.");
+        return;
+      }
+      const s = stories.find(x => x.id === currentStoryId);
+      const text = `${s.title}. ${s.body.join(" ")} Moral: ${s.moral}`;
+      speakText(text);
+    });
+
+    $("#stop").addEventListener("click", stopSpeak);
+
+    $("#print").addEventListener("click", () => {
+      if(!currentStoryId){
+        alert("Choose a story first.");
+        return;
+      }
+      window.print();
+    });
+
+    $("#randomBtn").addEventListener("click", () => {
+      const filtered = stories.filter(matchesFilters);
+      const pick = filtered[Math.floor(Math.random() * filtered.length)];
+      if(pick) openStory(pick.id);
+    });
+
+    // Re-render on filters
+    search.addEventListener("input", render);
+    category.addEventListener("change", render);
+
+    // Initial render + restore last story
+    render();
+    try{
+      const last = localStorage.getItem("hareem_last_story");
+      if(last) openStory(last);
+    }catch(e){}
+
+    // Friendly keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "/"){
+        e.preventDefault();
+        search.focus();
+      }
+      if(e.key === "Escape"){
+        stopSpeak();
+      }
+    });
+
+    // -------------------------------
+    // Self-tests (run in console only)
+    // These help catch accidental syntax/data mistakes when adding new stories.
+    // -------------------------------
+    (function runSelfTests(){
+      const assert = (cond, msg) => { if(!cond) throw new Error(`Self-test failed: ${msg}`); };
+
+      assert(Array.isArray(stories), "stories must be an array");
+      assert(stories.length >= 1, "stories must not be empty");
+
+      const ids = new Set();
+      for(const s of stories){
+        assert(s && typeof s === "object", "each story must be an object");
+        assert(typeof s.id === "string" && s.id.trim().length > 0, "story.id must be a non-empty string");
+        assert(!ids.has(s.id), `duplicate story id: ${s.id}`);
+        ids.add(s.id);
+
+        assert(typeof s.title === "string" && s.title.trim().length > 0, `story.title missing for id: ${s.id}`);
+        assert(typeof s.category === "string" && s.category.trim().length > 0, `story.category missing for id: ${s.id}`);
+        assert(Number.isFinite(s.minutes) && s.minutes > 0, `story.minutes must be a positive number for id: ${s.id}`);
+        assert(typeof s.summary === "string", `story.summary must be a string for id: ${s.id}`);
+        assert(Array.isArray(s.body) && s.body.length > 0, `story.body must be a non-empty array for id: ${s.id}`);
+        assert(s.body.every(p => typeof p === "string"), `all body paragraphs must be strings for id: ${s.id}`);
+        assert(typeof s.moral === "string" && s.moral.trim().length > 0, `story.moral missing for id: ${s.id}`);
+
+        if(s.tags !== undefined){
+          assert(Array.isArray(s.tags), `story.tags must be an array if provided for id: ${s.id}`);
+          assert(s.tags.every(t => typeof t === "string"), `all tags must be strings for id: ${s.id}`);
+        }
+      }
+
+      console.info("✅ Self-tests passed:", stories.length, "stories loaded.");
+    })();
+  </script>
+</body>
+</html>
